@@ -46,21 +46,23 @@ World::World(AssetsManager& assets)
     });
 
     m_building = Building({
-        { "wb0", "wb0", "wb0", "wb0", "wb0", "wb0", "wb0", "wb0", "wb0", "wb0" },
-        { "wb0", "wb0", "wb0", "wb0", "wb0", "wb0", "wb0", "wb0", "wb0", "wb0" },
-        { "fw0", "fs0", "fs0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0" },
-        { "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0" },
-        { "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0" },
-        { "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0" },
-        { "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0" },
-        { "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0" },
-        { "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0" },
-        { "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0" },
+        { "btl", "btm", "btm", "btm", "btm", "btm", "btm", "btm", "btm", "btm", "btm", "btr" },
+        { "blm", "wp1", "wp1", "wp1", "wp1", "wp1", "wp1", "wp1", "wp1", "wp1", "wp1", "brm" },
+        { "blm", "wp0", "wp0", "wp0", "wp0", "wp0", "wp0", "wp0", "wp0", "wp0", "wp0", "brm" },
+        { "blm", "fw0", "fs0", "fs0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "brm" },
+        { "blm", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "brm" },
+        { "blm", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "brm" },
+        { "blm", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "brm" },
+        { "blm", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "brm" },
+        { "blm", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "brm" },
+        { "blm", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "brm" },
+        { "blm", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "fw0", "brm" },
+        { "bbl", "bbm", "bbm", "bbm", "bbm", "bbm", "bbm", "bbm", "bbm", "bbm", "bbm", "bbr" },
     }, assets);
 
-    m_building.setSpawn(sf::Vector2i(2, 3));
+    m_building.setSpawn(sf::Vector2i(4, 5));
 
-    m_camera.setZoom(3.5f);
+    m_camera.setZoom(4.f);
     m_camera.setPosition(m_building.getCenterPosition());
 
 }

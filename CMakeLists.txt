@@ -40,6 +40,8 @@ add_executable(${PROJECT_NAME} src/main.cpp
         src/building/Wall.h
         src/systems/SpawnSystem.cpp
         src/systems/SpawnSystem.h
+        src/building/Border.cpp
+        src/building/Border.h
 )
 
 target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_17)

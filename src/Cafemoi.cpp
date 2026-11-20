@@ -106,6 +106,7 @@ void Cafemoi::loadAssets()
     // Textures.
     m_assets.loadTexture("sprite-atlas", "resources/textures/cafemoi-sprite-atlas.png");
     m_assets.loadTexture("cafemoi-materials", "resources/textures/cafemoi-materials.png");
+    m_assets.loadTexture("cafemoi-structures", "resources/textures/cafemoi-structures-sheet.png");
 
     // Fonts.
     m_assets.loadFont("cafemoi-regular", "resources/fonts/Cafemoi Regular.ttf");

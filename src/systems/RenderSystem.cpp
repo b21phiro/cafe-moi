@@ -46,6 +46,11 @@ void RenderSystem::process(
         window.draw(sprite);
     }
 
+    for (Border& tile : building.getBorders())
+    {
+        window.draw(tile.sprite);
+    }
+
 }
 
 void RenderSystem::updateAnimations(EntityManager& entities, ComponentManager& components, const sf::Time& delta)

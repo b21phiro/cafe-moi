@@ -5,12 +5,14 @@
 #include <vector>
 #include "Floor.h"
 #include "Wall.h"
+#include "Border.h"
 
 class Building
 {
 
     std::vector<Floor> m_floors;
     std::vector<Wall> m_walls;
+    std::vector<Border> m_borders;
 
     sf::Vector2f m_spawnPoint;
 
@@ -25,9 +27,11 @@ public:
 
     std::vector<Floor>& getFloors();
     std::vector<Wall>& getWalls();
+    std::vector<Border>& getBorders();
 
     void addFloor(Floor&& floor);
     void addWall(Wall&& wall);
+    void addBorder(Border&& border);
 
     void setSpawn(const sf::Vector2i& tile);
     sf::Vector2f& getSpawn();

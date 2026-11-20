@@ -1,7 +1,4 @@
 #include "SpawnSystem.h"
-
-#include <iostream>
-
 #include "../ComponentManager.h"
 #include "../EntityManager.h"
 #include "../building/Building.h"
@@ -22,7 +19,6 @@ void SpawnSystem::process(Building& building, EntityManager& entities, Component
 
         const auto& sprite = components.get<AnimatedSpriteComponent>(entity);
         sprite.sprite->setPosition(building.getSpawn());
-        std::cout << "Spawned player" << std::endl;
     }
     m_isFirstTick = false;
 }

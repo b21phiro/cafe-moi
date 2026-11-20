@@ -13,8 +13,51 @@ Building::Building(const std::vector<std::vector<std::string>>& tilemap, AssetsM
     for (auto& rows : tilemap)
     {
         int x = 0;
+
         for (std::string id : rows)
         {
+
+            sf::Vector2i position(x, y);
+
+            // Borders
+            if (id[0] == 'b')
+            {
+
+                if (id[1] == 't') // Top
+                {
+                    if (id[2] == 'l') // Top-left
+                    {
+                        addBorder(Border(sf::Sprite(assets.getTexture("cafemoi-structures"), sf::IntRect({ 0, 0 }, { 16, 16 })), position));
+                    } else if (id[2] == 'm') // Top-middle
+                    {
+                        addBorder(Border(sf::Sprite(assets.getTexture("cafemoi-structures"), sf::IntRect({ 16, 0 }, { 16, 16 })), position));
+                    } else if (id[2] == 'r') // Top-right
+                    {
+                        addBorder(Border(sf::Sprite(assets.getTexture("cafemoi-structures"), sf::IntRect({ 32, 0 }, { 16, 16 })), position));
+                    }
+                } else if (id[1] == 'b') // Bottom
+                {
+                    if (id[2] == 'l') // Bottom-left
+                    {
+                        addBorder(Border(sf::Sprite(assets.getTexture("cafemoi-structures"), sf::IntRect({ 0, 32 }, { 16, 16 })), position));
+                    } else if (id[2] == 'm') // Bottom-middle
+                    {
+                        addBorder(Border(sf::Sprite(assets.getTexture("cafemoi-structures"), sf::IntRect({ 16, 32 }, { 16, 16 })), position));
+                    } else if (id[2] == 'r') // Bottom-right
+                    {
+                        addBorder(Border(sf::Sprite(assets.getTexture("cafemoi-structures"), sf::IntRect({ 32, 32 }, { 16, 16 })), position));
+                    }
+                } else if (id[1] == 'l') // Left
+                {
+                    addBorder(Border(sf::Sprite(assets.getTexture("cafemoi-structures"), sf::IntRect({ 0, 16 }, { 16, 16 })), position));
+                } else if (id[1] == 'r') // Right
+                {
+                    addBorder(Border(sf::Sprite(assets.getTexture("cafemoi-structures"), sf::IntRect({ 32, 16 }, { 16, 16 })), position));
+                }
+            }
+
+            // Walls
+
             Material material = Material::create(UnknownMaterialType, UnknownTextureType, assets);
             if (id[1] == 'w')
             {
@@ -35,8 +78,6 @@ Building::Building(const std::vector<std::vector<std::string>>& tilemap, AssetsM
                     material = Material::create(Wallpaper, Wallpaper_0, assets);
                 }
             }
-
-            sf::Vector2i position(x, y);
 
             if (id == "0") x++;
             if (id[0] == 'f') // Floor type
@@ -94,4 +135,14 @@ void Building::setSpawn(const sf::Vector2i& tile)
 sf::Vector2f& Building::getSpawn()
 {
     return m_spawnPoint;
+}
+
+std::vector<Border> & Building::getBorders()
+{
+    return m_borders;
+}
+
+void Building::addBorder(Border&& border)
+{
+    m_borders.emplace_back(std::move(border));
 }
