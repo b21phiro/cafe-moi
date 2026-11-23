@@ -23,11 +23,23 @@ void RenderSystem::process(
     {
         if (components.has<SpriteComponent>(entity))
         {
-            sprites.push_back(*components.get<SpriteComponent>(entity).sprite);
+            auto& sprite = components.get<SpriteComponent>(entity);
+            if (components.has<PositionComponent>(entity))
+            {
+                const auto& position = components.get<PositionComponent>(entity);
+                sprite.sprite->setPosition(position.value);
+            }
+            sprites.push_back(*sprite.sprite);
         }
         if (components.has<AnimatedSpriteComponent>(entity))
         {
-            sprites.push_back(*components.get<AnimatedSpriteComponent>(entity).sprite);
+            auto& sprite = components.get<AnimatedSpriteComponent>(entity);
+            if (components.has<PositionComponent>(entity))
+            {
+                const auto& position = components.get<PositionComponent>(entity);
+                sprite.sprite->setPosition(position.value);
+            }
+            sprites.push_back(*sprite.sprite);
         }
     }
 

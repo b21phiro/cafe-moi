@@ -14,11 +14,12 @@ void SpawnSystem::process(Building& building, EntityManager& entities, Component
     {
         if (!components.has<TagComponent>(entity) ||
             components.get<TagComponent>(entity).value != "Player" ||
-            !components.has<AnimatedSpriteComponent>(entity)
+            !components.has<PositionComponent>(entity)
         ) continue;
 
-        const auto& sprite = components.get<AnimatedSpriteComponent>(entity);
-        sprite.sprite->setPosition(building.getSpawn());
+        auto& position = components.get<PositionComponent>(entity);
+        position.value = building.getCenterPosition();
+
     }
     m_isFirstTick = false;
 }

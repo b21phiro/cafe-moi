@@ -3,9 +3,8 @@
 
 #include <map>
 #include <stdexcept>
-#include <vector>
-
 #include "components/AnimatedSpriteComponent.h"
+#include "components/PositionComponent.h"
 #include "components/SpeedComponent.h"
 #include "components/SpriteComponent.h"
 #include "components/TagComponent.h"
@@ -17,6 +16,7 @@ class ComponentManager
     std::map<int, SpriteComponent> m_sprites;
     std::map<int, AnimatedSpriteComponent> m_animated_sprites;
     std::map<int, SpeedComponent> m_speeds;
+    std::map<int, PositionComponent> m_positions;
 
 public:
 
@@ -55,8 +55,11 @@ T& ComponentManager::add(const int entity, Args&& ...args)
     {
         m_speeds[entity] = T(std::forward<Args>(args)...);
         return m_speeds[entity];
-    }
-    else
+    } else if constexpr (std::is_same_v<T, PositionComponent>)
+    {
+        m_positions[entity] = T(std::forward<Args>(args)...);
+        return m_positions[entity];
+    } else
     {
         throw std::runtime_error("Error, attempted to add unknown component to entity");
     }
@@ -78,6 +81,9 @@ bool ComponentManager::has(const int entity)
     } else if constexpr (std::is_same_v<SpeedComponent, T>)
     {
         return m_speeds.find(entity) != m_speeds.end();
+    } else if constexpr (std::is_same_v<PositionComponent, T>)
+    {
+        return m_positions.find(entity) != m_positions.end();
     } else
     {
         return false;
@@ -100,6 +106,9 @@ T& ComponentManager::get(const int entity)
     } else if constexpr (std::is_same_v<SpeedComponent, T>)
     {
         return m_speeds[entity];
+    } else if constexpr (std::is_same_v<PositionComponent, T>)
+    {
+        return m_positions[entity];
     } else
     {
         throw std::runtime_error("Error, attempted to add unknown component to entity");
@@ -122,6 +131,9 @@ std::map<int, T>& ComponentManager::getAll()
     } else if constexpr (std::is_same_v<SpeedComponent, T>)
     {
         return m_speeds;
+    } else if constexpr (std::is_same_v<PositionComponent, T>)
+    {
+        return m_positions;
     } else
     {
         throw std::runtime_error("Error, attempted to retrieve unknown components");

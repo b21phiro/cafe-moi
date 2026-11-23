@@ -35,22 +35,17 @@ void MoveSystem::process(EntityManager& entities, ComponentManager& components, 
         if (
             !components.has<TagComponent>(entity) ||
             components.get<TagComponent>(entity).value != "Player" ||
-            !components.has<AnimatedSpriteComponent>(entity) ||
-            !components.has<SpeedComponent>(entity)
+            !components.has<SpeedComponent>(entity) ||
+            !components.has<PositionComponent>(entity)
         ) continue;
 
         auto& speed = components.get<SpeedComponent>(entity);
         normalizeSpeed(speed);
         speed.setCurrent(speed.current * delta.asSeconds() * 100.f);
 
-        if (components.has<SpriteComponent>(entity))
-        {
-            components.get<SpriteComponent>(entity).sprite->move(speed.current);
-        }
-        if (components.has<AnimatedSpriteComponent>(entity))
-        {
-            components.get<AnimatedSpriteComponent>(entity).sprite->move(speed.current);
-        }
+        auto& position = components.get<PositionComponent>(entity);
+        position.value.x += speed.current.x;
+        position.value.y += speed.current.y;
 
         speed.setCurrent(sf::Vector2f(0.f, 0.f));
 
