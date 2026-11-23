@@ -18,6 +18,7 @@ void RenderSystem::process(
 {
 
     std::vector<sf::Sprite> sprites{};
+    std::vector<sf::RectangleShape*> helpers{};
 
     for (const Entity entity : entities.getAll())
     {
@@ -41,6 +42,13 @@ void RenderSystem::process(
             }
             sprites.push_back(*sprite.sprite);
         }
+        if (components.has<CollisionComponent>(entity))
+        {
+            if (auto& collision = components.get<CollisionComponent>(entity); collision.showRectHelper == true)
+            {
+                helpers.push_back(&collision.helper);
+            }
+        }
     }
 
     for (Floor& tile : building.getFloors())
@@ -48,9 +56,11 @@ void RenderSystem::process(
         window.draw(tile.material.sprite, &tile.material.shader);
     }
 
-    for (Wall& tile : building.getWalls())
+    for (Wall& wall : building.getWalls())
     {
-        window.draw(tile.material.sprite, &tile.material.shader);
+        window.draw(wall.material.sprite, &wall.material.shader);
+        if (!wall.showRectHelper) continue;
+        helpers.push_back(&wall.helper);
     }
 
     for (sf::Sprite& sprite : sprites)
@@ -58,9 +68,17 @@ void RenderSystem::process(
         window.draw(sprite);
     }
 
-    for (Border& tile : building.getBorders())
+    for (Border& border : building.getBorders())
     {
-        window.draw(tile.sprite);
+        window.draw(border.sprite);
+        if (!border.showRectHelper) continue;
+        helpers.push_back(&border.helper);
+
+    }
+
+    for (const sf::RectangleShape* helper : helpers)
+    {
+        window.draw(*helper);
     }
 
 }

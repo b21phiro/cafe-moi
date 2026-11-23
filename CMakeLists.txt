@@ -37,13 +37,11 @@ add_executable(${PROJECT_NAME} src/main.cpp
         src/building/Floor.cpp
         src/building/Building.cpp
         src/building/Wall.cpp
-        src/building/Wall.h
         src/systems/SpawnSystem.cpp
-        src/systems/SpawnSystem.h
         src/building/Border.cpp
-        src/building/Border.h
         src/components/PositionComponent.cpp
-        src/components/PositionComponent.h
+        src/components/CollisionComponent.cpp
+        src/systems/CollisionSystem.cpp
 )
 
 target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_17)

@@ -5,6 +5,7 @@
 #include "ComponentManager.h"
 #include "EntityManager.h"
 #include "building/Building.h"
+#include "systems/CollisionSystem.h"
 #include "systems/MoveSystem.h"
 #include "systems/RenderSystem.h"
 #include "systems/SpawnSystem.h"
@@ -23,6 +24,7 @@ class World
     MoveSystem m_moveSystem;
     RenderSystem m_renderSystem;
     SpawnSystem m_spawnSystem;
+    CollisionSystem m_collisionSystem;
 
     Building m_building;
 

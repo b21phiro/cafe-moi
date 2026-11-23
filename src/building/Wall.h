@@ -3,8 +3,9 @@
 
 #include "Tile.h"
 #include "../graphics/Material.h"
+#include "../components/CollisionComponent.h"
 
-struct Wall : Tile
+struct Wall : Tile, CollisionComponent
 {
 
     Material material;

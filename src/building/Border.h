@@ -3,8 +3,9 @@
 
 #include "Tile.h"
 #include <SFML/Graphics/Sprite.hpp>
+#include "../components/CollisionComponent.h"
 
-struct Border : Tile
+struct Border : Tile, CollisionComponent
 {
 
     sf::Sprite sprite;

@@ -8,6 +8,7 @@
 #include "components/SpeedComponent.h"
 #include "components/SpriteComponent.h"
 #include "components/TagComponent.h"
+#include "components/CollisionComponent.h"
 
 class ComponentManager
 {
@@ -17,6 +18,7 @@ class ComponentManager
     std::map<int, AnimatedSpriteComponent> m_animated_sprites;
     std::map<int, SpeedComponent> m_speeds;
     std::map<int, PositionComponent> m_positions;
+    std::map<int, CollisionComponent> m_collisions;
 
 public:
 
@@ -59,6 +61,10 @@ T& ComponentManager::add(const int entity, Args&& ...args)
     {
         m_positions[entity] = T(std::forward<Args>(args)...);
         return m_positions[entity];
+    } else if constexpr (std::is_same_v<T, CollisionComponent>)
+    {
+        m_collisions[entity] = T(std::forward<Args>(args)...);
+        return m_collisions[entity];
     } else
     {
         throw std::runtime_error("Error, attempted to add unknown component to entity");
@@ -84,6 +90,9 @@ bool ComponentManager::has(const int entity)
     } else if constexpr (std::is_same_v<PositionComponent, T>)
     {
         return m_positions.find(entity) != m_positions.end();
+    } else if constexpr (std::is_same_v<CollisionComponent, T>)
+    {
+        return m_collisions.find(entity) != m_collisions.end();
     } else
     {
         return false;
@@ -109,6 +118,9 @@ T& ComponentManager::get(const int entity)
     } else if constexpr (std::is_same_v<PositionComponent, T>)
     {
         return m_positions[entity];
+    } else if constexpr (std::is_same_v<CollisionComponent, T>)
+    {
+        return m_collisions[entity];
     } else
     {
         throw std::runtime_error("Error, attempted to add unknown component to entity");
@@ -134,6 +146,9 @@ std::map<int, T>& ComponentManager::getAll()
     } else if constexpr (std::is_same_v<PositionComponent, T>)
     {
         return m_positions;
+    } else if constexpr (std::is_same_v<CollisionComponent, T>)
+    {
+        return m_collisions;
     } else
     {
         throw std::runtime_error("Error, attempted to retrieve unknown components");

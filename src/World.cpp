@@ -33,8 +33,9 @@ World::World(AssetsManager& assets)
 
     const int player = m_entities.createEntity();
     add<TagComponent>(player, "Player");
-    add<SpeedComponent>(player, sf::Vector2f(0.f, 0.f));
+    add<SpeedComponent>(player);
     add<PositionComponent>(player);
+    add<CollisionComponent>(player, sf::FloatRect({ 4.f, 13.f }, { 8.f, 3.f }));
 
     auto& playerSprite = add<AnimatedSpriteComponent>(player, sf::Sprite(assets.getTexture("sprite-atlas"), sf::IntRect({ 0, 0 }, { 16, 16 })));
     playerSprite.addAnimation("player-move-down", std::vector{
@@ -67,17 +68,19 @@ World::World(AssetsManager& assets)
 
 }
 
-void World::input(InputManager& input)
-{
-    m_moveSystem.input(input, m_entities, m_components);
-    m_camera.input(input);
-}
-
 void World::update(const sf::Time& delta)
 {
     m_renderSystem.updateAnimations(m_entities, m_components, delta);
     m_moveSystem.process(m_entities, m_components, delta);
+    m_collisionSystem.process(m_building, m_entities, m_components);
     m_spawnSystem.process(m_building, m_entities, m_components);
+}
+
+void World::input(InputManager& input)
+{
+    m_moveSystem.input(input, m_entities, m_components);
+    m_camera.input(input);
+    m_collisionSystem.input(input, m_entities, m_components, m_building);
 }
 
 void World::draw(sf::RenderWindow& window)
