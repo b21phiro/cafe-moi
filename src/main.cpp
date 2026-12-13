@@ -10,7 +10,7 @@ int main()
         game.start();
     } catch (std::runtime_error error)
     {
-        std::cerr << "[ Error ] " <<  error.what() << "\n";
+        std::cerr << "[ Cafe moi ] [ ERROR ] " << error.what() << "\n";
     }
 
     return 0;

@@ -16,7 +16,8 @@ FetchContent_MakeAvailable(SFML)
 
 add_executable(${PROJECT_NAME} src/main.cpp
         src/Cafemoi.cpp
-        src/Cafemoi.h)
+        src/World.cpp
+)
 
 # Pugixml
 

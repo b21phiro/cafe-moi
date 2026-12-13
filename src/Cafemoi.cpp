@@ -1,36 +1,16 @@
 #include "Cafemoi.h"
-#include <iostream>
-
 #include "pugixml.hpp"
 
 Cafemoi::Cafemoi(sf::RenderWindow&& window)
-    : m_window(std::move(window))
+    : m_initializedSuccessfully(true)
+    , m_window(std::move(window))
 {
-    std::cout << "[ Cafe moi ]: Initializing game instance.\n";
-
-    // Window
-    std::cout << "[ Cafe moi ]: Initializing window.\n";
-
-    pugi::xml_document windowSettingsDoc;
-    pugi::xml_parse_result windowSettingsDocResut = windowSettingsDoc.load_file("resources/Data/Settings/WindowSettings.xml");
-
-    if (!windowSettingsDocResut)
-    {
-        throw std::runtime_error("Failed to load WindowSettings.xml, does it exist?");
-    }
-
-    const pugi::xml_node windowSettings = windowSettingsDoc.child("WindowSettings");
-    m_window.setTitle(windowSettings.child_value("Title"));
-    m_window.setSize({
-        std::stoul(windowSettings.child("ScreenResolution").child_value("Width")),
-        std::stoul(windowSettings.child("ScreenResolution").child_value("Height"))
-    });
-
+    initWindow();
+    initWorld();
 }
 
 void Cafemoi::start()
 {
-    std::cout << "[ Cafe moi ]: Starting game.\n";
 
     while (m_window.isOpen())
     {
@@ -49,4 +29,31 @@ void Cafemoi::start()
 
     }
 
+}
+
+void Cafemoi::initWindow()
+{
+
+    const std::filesystem::path file = "resources/Data/Settings/WindowSettings.xml";
+    pugi::xml_document doc;
+    pugi::xml_parse_result result = doc.load_file(file.c_str());
+
+    if (!result)
+    {
+        throw std::runtime_error("[ Cafemoi::initWindow ]\nFile: \"" + file.string() + "\""
+            + "\nReason: " + result.description()
+            + "\n");
+    }
+
+    const pugi::xml_node windowSettings = doc.child("WindowSettings");
+    m_window.setTitle(windowSettings.child_value("Title"));
+    m_window.setSize({
+        std::stoul(windowSettings.child("ScreenResolution").child_value("Width")),
+        std::stoul(windowSettings.child("ScreenResolution").child_value("Height"))
+    });
+}
+
+void Cafemoi::initWorld()
+{
+    m_world = std::make_unique<World>(World::FromFile("resources/Data/Maps/World.xml"));
 }
