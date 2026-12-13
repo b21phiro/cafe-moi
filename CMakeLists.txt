@@ -18,9 +18,10 @@ add_executable(${PROJECT_NAME} src/main.cpp
         src/Cafemoi.cpp
         src/State/InitialState.cpp
         src/State/MainMenuState.cpp
-        src/State/MainMenuState.h
         src/State/GameState.cpp
-        src/State/GameState.h
+        src/Input/InputManager.cpp
+        src/Event/EventManager.cpp
+        src/Input/Keyboard/Keyboard.cpp
 )
 
 # Pugixml
