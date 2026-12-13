@@ -16,7 +16,11 @@ FetchContent_MakeAvailable(SFML)
 
 add_executable(${PROJECT_NAME} src/main.cpp
         src/Cafemoi.cpp
-        src/World.cpp
+        src/State/InitialState.cpp
+        src/State/MainMenuState.cpp
+        src/State/MainMenuState.h
+        src/State/GameState.cpp
+        src/State/GameState.h
 )
 
 # Pugixml

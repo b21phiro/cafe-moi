@@ -1,12 +1,14 @@
 #include "Cafemoi.h"
+#include <filesystem>
 #include "pugixml.hpp"
+#include "State/InitialState.h"
 
 Cafemoi::Cafemoi(sf::RenderWindow&& window)
-    : m_initializedSuccessfully(true)
-    , m_window(std::move(window))
+    : m_window(std::move(window))
 {
+    init();
     initWindow();
-    initWorld();
+    //initWorld();
 }
 
 void Cafemoi::start()
@@ -14,19 +16,10 @@ void Cafemoi::start()
 
     while (m_window.isOpen())
     {
-        // handle events
-        while (const std::optional event = m_window.pollEvent())
-        {
-            if (event->is<sf::Event::Closed>())
-            {
-                m_window.close();
-            }
-        }
-
+        input();
+        update();
         m_window.clear();
-
         m_window.display();
-
     }
 
 }
@@ -53,7 +46,45 @@ void Cafemoi::initWindow()
     });
 }
 
-void Cafemoi::initWorld()
+void Cafemoi::init()
 {
-    m_world = std::make_unique<World>(World::FromFile("resources/Data/Maps/World.xml"));
+    std::unique_ptr<State> state = std::make_unique<InitialState>(*this);
+    setState(std::move(state));
+}
+
+void Cafemoi::setState(std::unique_ptr<State> newState)
+{
+    m_state = std::move(newState);
+}
+
+void Cafemoi::resume()
+{
+    m_state->resume();
+}
+
+void Cafemoi::exit()
+{
+    m_state->exit();
+}
+
+void Cafemoi::exitToDesktop()
+{
+    m_window.close();
+}
+
+void Cafemoi::input()
+{
+    while (const std::optional event = m_window.pollEvent())
+    {
+        if (event->is<sf::Event::Closed>())
+        {
+            m_window.close();
+        }
+    }
+    m_state->input();
+}
+
+void Cafemoi::update()
+{
+    m_state->update();
 }

@@ -2,10 +2,9 @@
 #define CAFEMOI_CAFEMOI_H
 
 #include <SFML/Graphics/RenderWindow.hpp>
+#include "State/State.h"
 
-#include "World.h"
-
-class Cafemoi
+class Cafemoi : public State
 {
 
 public:
@@ -14,15 +13,25 @@ public:
 
     void start();
 
+    void setState(std::unique_ptr<State> newState);
+
+    void resume() override;
+
+    void exit() override;
+
+    void exitToDesktop();
+
+    void input() override;
+
+    void update() override;
+
 private:
 
-    bool m_initializedSuccessfully;
+    std::unique_ptr<State> m_state;
+    void init();
 
     sf::RenderWindow m_window;
     void initWindow();
-
-    std::unique_ptr<World> m_world;
-    void initWorld();
 
 };
 
