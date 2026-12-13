@@ -15,14 +15,8 @@ FetchContent_Declare(SFML
 FetchContent_MakeAvailable(SFML)
 
 add_executable(${PROJECT_NAME} src/main.cpp
-        src/Cafemoi.cpp
-        src/State/InitialState.cpp
-        src/State/MainMenuState.cpp
-        src/State/GameState.cpp
-        src/Input/InputManager.cpp
-        src/Event/EventManager.cpp
-        src/Input/Keyboard/Keyboard.cpp
-)
+        src/Core/Cafemoi.cpp
+        src/Core/State.h)
 
 # Pugixml
 

@@ -1,0 +1,8 @@
+<Button>
+    <Image src="Button.png" />
+    <TextureRegions>
+        <Region id="1" name="ButtonLeft" x="0" y="0" />
+        <Region id="2" name="ButtonMiddle" x="32" y="0" />
+        <Region id="3" name="ButtonRight" x="64" y="0" />
+    </TextureRegions>
+</Button>
