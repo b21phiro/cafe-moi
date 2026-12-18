@@ -16,7 +16,15 @@ FetchContent_MakeAvailable(SFML)
 
 add_executable(${PROJECT_NAME} src/main.cpp
         src/Core/Cafemoi.cpp
-        src/Core/State.h)
+        src/Core/State.h
+        src/Core/Views/InitializingView.cpp
+        src/Core/Views/InitializingView.h
+        src/Core/UI/Text.cpp
+        src/Core/UI/Text.h
+        src/Core/Views/MainMenuView.cpp
+        src/Core/Views/MainMenuView.h
+        src/Core/UI/MenuButton.cpp
+        src/Core/UI/MenuButton.h)
 
 # Pugixml
 
