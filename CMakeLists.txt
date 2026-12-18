@@ -14,12 +14,27 @@ FetchContent_Declare(SFML
     SYSTEM)
 FetchContent_MakeAvailable(SFML)
 
-add_executable(${PROJECT_NAME} src/main.cpp)
+add_executable(${PROJECT_NAME} src/main.cpp
+        src/Core/Cafemoi.cpp
+        src/Core/State.h
+        src/Core/Views/InitializingView.cpp
+        src/Core/Views/InitializingView.h
+        src/Core/UI/Text.cpp
+        src/Core/UI/Text.h
+        src/Core/Views/MainMenuView.cpp
+        src/Core/Views/MainMenuView.h
+        src/Core/UI/MenuButton.cpp
+        src/Core/UI/MenuButton.h)
+
+# Pugixml
+
+add_subdirectory(libs/pugixml-1.16)
 
 target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_17)
 target_link_libraries(${PROJECT_NAME}
     PRIVATE
         SFML::Graphics
+        pugixml::pugixml
 )
 
 set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT main)
