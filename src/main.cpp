@@ -1,7 +1,8 @@
-#include <iostream>
+#include "cafemoi.h"
 
 int main()
 {
-    std::cout << "Hello world!\n";
+    cafemoi cafemoi;
+    cafemoi.start();
     return 0;
 }

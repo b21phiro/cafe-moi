@@ -14,7 +14,26 @@ FetchContent_Declare(SFML
     SYSTEM)
 FetchContent_MakeAvailable(SFML)
 
-add_executable(${PROJECT_NAME} src/main.cpp)
+add_executable(
+    ${PROJECT_NAME}
+        src/main.cpp
+        src/cafemoi.cpp)
+
+target_compile_features(${PROJECT_NAME}
+    PRIVATE
+        cxx_std_17)
+
+target_link_libraries(${PROJECT_NAME}
+    PRIVATE
+        SFML::Graphics)
+
+# includes folder
+target_include_directories(${PROJECT_NAME}
+    PRIVATE
+        includes)
+target_link_directories(${PROJECT_NAME}
+    INTERFACE
+        includes)
 
 set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT main)
 
