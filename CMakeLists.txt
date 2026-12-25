@@ -17,7 +17,8 @@ FetchContent_MakeAvailable(SFML)
 add_executable(
     ${PROJECT_NAME}
         src/main.cpp
-        src/cafemoi.cpp)
+        src/cafemoi.cpp
+        src/data_file.cpp)
 
 target_compile_features(${PROJECT_NAME}
     PRIVATE
@@ -65,7 +66,9 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(Catch2)
 
-add_executable(${PROJECT_NAME}-tests tests/test_main.cpp)
+add_executable(${PROJECT_NAME}-tests tests/test_main.cpp
+        includes/data_file.h
+        src/data_file.cpp)
 
 target_link_libraries(${PROJECT_NAME}-tests PRIVATE
         Catch2::Catch2WithMain
