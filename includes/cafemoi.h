@@ -12,6 +12,8 @@ public:
 
     void start();
 
+    void exit();
+
 private:
 
     bool m_isRunning;

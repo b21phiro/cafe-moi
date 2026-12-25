@@ -15,6 +15,7 @@ cafemoi::cafemoi()
     if (!window_settings.load_success())
     {
         std::cout << window_settings.error_message() << "\n";
+        throw;
     }
 
     // Initialize window
@@ -48,6 +49,11 @@ void cafemoi::start()
         draw();
     }
 
+}
+
+void cafemoi::exit()
+{
+    std::cout << "[ cafemoi::exit() ] exiting application\n";
 }
 
 void cafemoi::update()

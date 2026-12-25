@@ -10,8 +10,6 @@ data_file::data_file()
 
 void data_file::load_from_file(const std::filesystem::path& path)
 {
-    // Load file from system
-    // If error, set error to true, and update message.
     std::ifstream f;
     f.open(path, std::ios::out);
 
@@ -21,15 +19,10 @@ void data_file::load_from_file(const std::filesystem::path& path)
         return;
     }
 
-    // Parse file
-    // If error, set error to true, and update message.
     initialize_data_file(f);
 
+    // File is being closed inside initialize_data_file.
 
-    // Store data in key-values.
-    // If error, set error to true, and update message.
-
-    // Set has_error to false, if successfull.
 }
 
 
@@ -61,7 +54,7 @@ void data_file::initialize_data_file(std::ifstream& f)
         const char& first_char = line[0];
         if (first_char == '#')
         {
-            // Comment
+            // Line is a comment, ignore it.
             continue;
         }
 
@@ -84,6 +77,7 @@ void data_file::initialize_data_file(std::ifstream& f)
         } else
         {
             error("[ data_file::initialize_data_file() ] Unknown data type at line " + std::to_string(line_nr) + "\n");
+            break;
         }
 
     }
