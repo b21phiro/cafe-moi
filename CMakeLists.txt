@@ -18,7 +18,17 @@ add_executable(
     ${PROJECT_NAME}
         src/main.cpp
         src/cafemoi.cpp
-        src/data_file.cpp)
+        src/data_file.cpp
+        src/button.cpp
+        src/main_menu.cpp
+        src/resource_manager.cpp
+        includes/game_states.h
+        includes/pointer.h
+        src/pointer.cpp
+        includes/game.h
+        src/game.cpp
+        includes/keyboard.h
+        src/keyboard.cpp)
 
 target_compile_features(${PROJECT_NAME}
     PRIVATE
@@ -68,7 +78,11 @@ FetchContent_MakeAvailable(Catch2)
 
 add_executable(${PROJECT_NAME}-tests tests/test_main.cpp
         includes/data_file.h
-        src/data_file.cpp)
+        src/data_file.cpp
+        src/button.cpp
+        src/resource_manager.cpp
+        includes/pointer.h
+        src/pointer.cpp)
 
 target_link_libraries(${PROJECT_NAME}-tests PRIVATE
         Catch2::Catch2WithMain
