@@ -24,8 +24,6 @@ void main_menu::initialize_main_menu(cafemoi& cafemoi)
     m_play_button_ptr->set_text_size(32);
     m_play_button_ptr->set_width(468.f);
     m_play_button_ptr->set_height(64.f);
-    m_play_button_ptr->set_colour(sf::Color::White);
-    m_play_button_ptr->set_text_colour(sf::Color::Black);
     m_play_button_ptr->set_hotkey(sf::Keyboard::Key::P);
     m_play_button_ptr->set_position({
      (static_cast<float>(cafemoi::g_window_width) - m_play_button_ptr->get_width()) / 2.f,
@@ -37,8 +35,6 @@ void main_menu::initialize_main_menu(cafemoi& cafemoi)
     m_play_button_ptr->set_text_size(32);
     m_exit_button_ptr->set_width(268.f);
     m_exit_button_ptr->set_height(64.f);
-    m_exit_button_ptr->set_colour(sf::Color::White);
-    m_exit_button_ptr->set_text_colour(sf::Color::Black);
     m_exit_button_ptr->set_hotkey(sf::Keyboard::Key::E);
     m_exit_button_ptr->set_position({
      (static_cast<float>(cafemoi::g_window_width) - m_exit_button_ptr->get_width()) / 2.f,
