@@ -1,7 +1,4 @@
 #include "main_menu.h"
-
-#include <iostream>
-
 #include "cafemoi.h"
 
 main_menu::main_menu()

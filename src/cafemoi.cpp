@@ -145,7 +145,7 @@ void cafemoi::update()
             m_main_menu_ptr->update(m_pointer, m_keyboard);
             break;
         case e_game:
-            m_game_ptr->update(m_pointer);
+            m_game_ptr->update(m_pointer, m_keyboard);
             break;
         default:
             break;

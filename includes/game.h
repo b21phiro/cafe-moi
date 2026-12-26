@@ -3,6 +3,7 @@
 
 namespace sf { class RenderWindow; }
 
+class keyboard;
 class pointer;
 class cafemoi;
 
@@ -14,8 +15,11 @@ public:
     ~game();
 
     void initialize_game(cafemoi& cafemoi);
-    void update(const pointer& p);
+    void update(const pointer& p, keyboard& k);
     void draw(sf::RenderWindow& window);
+
+    void play();
+    void exit();
 
 private:
 
