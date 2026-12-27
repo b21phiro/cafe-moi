@@ -1,6 +1,7 @@
 #ifndef CAFEMOI_GAME_H
 #define CAFEMOI_GAME_H
 
+#include "component_manager.h"
 #include "entity_manager.h"
 
 namespace sf { class RenderWindow; }
@@ -28,6 +29,7 @@ private:
     cafemoi* m_cafemoi;
 
     entity_manager m_entity_manager;
+    component_manager m_component_manager;
 
 };
 

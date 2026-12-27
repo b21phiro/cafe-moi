@@ -25,7 +25,15 @@ add_executable(
         src/pointer.cpp
         src/game.cpp
         src/keyboard.cpp
-        src/entity_manager.cpp)
+        src/entity_manager.cpp
+        src/component_manager.cpp
+        includes/components/speed.h
+        src/components/speed.cpp
+        includes/components/component.h
+        src/components/component.cpp
+        includes/components/tag.h
+        src/components/tag.cpp
+)
 
 target_compile_features(${PROJECT_NAME}
     PRIVATE

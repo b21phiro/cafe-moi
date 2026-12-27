@@ -21,11 +21,11 @@ void game::initialize_game(cafemoi& cafemoi)
 
     m_cafemoi = &cafemoi;
 
-    // Initialize entities
-
     // Player
-    auto player_id = m_entity_manager.create_new_entity();
-    m_entity_manager.add_entity(player_id);
+    const auto player = m_entity_manager.create_new_entity();
+    m_component_manager.add_speed(player, speed());
+    m_component_manager.add_tag(player, tag(e_player));
+    m_entity_manager.add_entity(player);
 
 }
 
