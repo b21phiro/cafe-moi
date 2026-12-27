@@ -15,13 +15,23 @@ public:
     [[nodiscard]] entity create_new_entity();
 
     void add_entity(entity id);
+    void kill_entity(entity id);
+
+    void update();
 
 private:
 
     int m_next_entity_id;
 
-    std::vector<entity> m_created_entities;
+    // Queues.
+    std::vector<entity> m_entities_to_add_queue;
+    std::vector<entity> m_entities_to_remove_queue;
+
     std::vector<entity> m_active_entities;
+    bool is_active_entity(entity id);
+
+    std::vector<entity> m_dead_entities;
+    bool is_dead_entity(entity id);
 
 };
 

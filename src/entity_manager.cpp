@@ -1,7 +1,5 @@
 #include "entity_manager.h"
 
-#include <iostream>
-
 entity_manager::entity_manager()
     : m_next_entity_id(0)
 {
@@ -9,27 +7,68 @@ entity_manager::entity_manager()
 
 entity entity_manager::create_new_entity()
 {
-    const entity entity_id = m_next_entity_id++;
-    m_created_entities.push_back(entity_id);
-    return entity_id;
+    return ++m_next_entity_id;
 }
 
 void entity_manager::add_entity(const entity id)
 {
-    // Find in created entities list.
-    auto created_entity = std::find(m_created_entities.begin(), m_created_entities.end(), id);
-
-    // Entity not created yet.
-    if (created_entity == m_created_entities.end())
+    if (std::find(m_entities_to_add_queue.begin(), m_entities_to_add_queue.end(), id)
+        == m_entities_to_add_queue.end())
     {
-        std::cerr << "[ entity_manager::add_entity() ] failed to add entity because it has not been created yet\n";
+        m_entities_to_add_queue.push_back(id);
+    }
+}
+
+bool entity_manager::is_active_entity(const entity id)
+{
+    return std::find(m_active_entities.begin(), m_active_entities.end(), id)
+        != m_active_entities.end();
+}
+
+void entity_manager::kill_entity(const entity id)
+{
+
+    if (!is_active_entity(id))
+    {
         return;
     }
 
-    // Add to active list
-    m_active_entities.push_back(*created_entity);
+    if (std::find(m_entities_to_remove_queue.begin(), m_entities_to_remove_queue.end(), id)
+        == m_entities_to_remove_queue.end())
+    {
+        m_entities_to_remove_queue.push_back(id);
+    }
+}
 
-    // Remove from created entity list.
-    m_created_entities.erase(created_entity);
+bool entity_manager::is_dead_entity(entity id)
+{
+    return std::find(m_entities_to_remove_queue.begin(), m_entities_to_remove_queue.end(), id)
+        != m_entities_to_remove_queue.end();
+}
+
+void entity_manager::update()
+{
+
+    for (auto& entity : m_dead_entities)
+    {
+        auto it = std::find(m_active_entities.begin(), m_active_entities.end(), entity);
+        if (it == m_active_entities.end()) continue;
+        m_active_entities.erase(it);
+    }
+    m_dead_entities.clear();
+
+    for (auto& entity : m_entities_to_add_queue)
+    {
+        if (is_active_entity(entity)) continue;
+        m_active_entities.push_back(entity);
+    }
+    m_entities_to_add_queue.clear();
+
+    for (auto& entity : m_entities_to_remove_queue)
+    {
+        if (!is_active_entity(entity)) continue;
+        m_dead_entities.push_back(entity);
+    }
+    m_entities_to_remove_queue.clear();
 
 }
