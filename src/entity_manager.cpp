@@ -30,6 +30,6 @@ void entity_manager::add_entity(const entity id)
     m_active_entities.push_back(*created_entity);
 
     // Remove from created entity list.
-    m_created_entities.erase(m_created_entities.begin(), created_entity);
+    m_created_entities.erase(created_entity);
 
 }

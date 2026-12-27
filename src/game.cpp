@@ -27,6 +27,7 @@ void game::initialize_game(cafemoi& cafemoi)
     auto player_id = m_entity_manager.create_new_entity();
     m_entity_manager.add_entity(player_id);
 
+
 }
 
 void game::update(const pointer& p, keyboard& k)
