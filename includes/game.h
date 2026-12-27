@@ -1,6 +1,8 @@
 #ifndef CAFEMOI_GAME_H
 #define CAFEMOI_GAME_H
 
+#include "entity_manager.h"
+
 namespace sf { class RenderWindow; }
 
 class keyboard;
@@ -24,6 +26,8 @@ public:
 private:
 
     cafemoi* m_cafemoi;
+
+    entity_manager m_entity_manager;
 
 };
 

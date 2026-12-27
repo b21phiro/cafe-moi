@@ -22,13 +22,10 @@ add_executable(
         src/button.cpp
         src/main_menu.cpp
         src/resource_manager.cpp
-        includes/game_states.h
-        includes/pointer.h
         src/pointer.cpp
-        includes/game.h
         src/game.cpp
-        includes/keyboard.h
-        src/keyboard.cpp)
+        src/keyboard.cpp
+        src/entity_manager.cpp)
 
 target_compile_features(${PROJECT_NAME}
     PRIVATE
