@@ -25,6 +25,9 @@ public:
     void play();
     void exit();
 
+    entity create_entity();
+    void remove_entity(entity e);
+
 private:
 
     cafemoi* m_cafemoi;

@@ -9,6 +9,7 @@ void render_system::process(sf::RenderWindow &window, std::vector<std::unique_pt
 {
     for (const auto& sprite : sprites)
     {
+        if (sprite == nullptr) continue;
         window.draw(sprite->s);
     }
 }

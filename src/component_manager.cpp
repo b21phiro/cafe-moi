@@ -61,6 +61,23 @@ void component_manager::register_entity(entity e)
     m_entity_to_component_map.insert(std::make_pair(e, pos));
 }
 
+void component_manager::remove_entity(entity e)
+{
+    std::cout << "[ component_manager::remove_entity() ] removing entity id \"" << e << "\"\n";
+    if (!is_entity_registered(e))
+    {
+        std::cerr << "[ component_manager::remove_entity() ] entity id \"" << e << "\" has not been registered!\n";
+        return;
+    }
+
+    const size_t pos = m_entity_to_component_map[e];
+    m_speed_components[pos] = nullptr;
+    m_tag_components[pos] = nullptr;
+    m_sprite_components[pos] = nullptr;
+    m_entity_to_component_map.erase(e);
+
+}
+
 bool component_manager::is_entity_registered(const entity e)
 {
     return m_entity_to_component_map.find(e) != m_entity_to_component_map.end();

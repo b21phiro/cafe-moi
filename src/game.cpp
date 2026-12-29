@@ -1,7 +1,5 @@
 #include "game.h"
-
 #include <iostream>
-
 #include "cafemoi.h"
 #include "keyboard.h"
 #include "resource_manager.h"
@@ -27,8 +25,7 @@ void game::initialize_game(cafemoi& cafemoi)
     load_game_textures();
 
     // Player
-    const auto player = m_entity_manager.create_new_entity();
-    m_component_manager.register_entity(player);
+    const auto player = create_entity();
     m_component_manager.add_speed(player, speed());
     m_component_manager.add_tag(player, tag(e_player));
     m_component_manager.add_sprite(player, sprite(
@@ -36,7 +33,6 @@ void game::initialize_game(cafemoi& cafemoi)
             *resource_manager::get_texture(t_character_base),
             sf::IntRect({ 0, 0 }, { 16, 16 }) )));
     m_entity_manager.add_entity(player);
-
 }
 
 void game::update(const pointer& p, keyboard& k)
@@ -71,4 +67,18 @@ void game::load_game_textures()
 
     resource_manager::load_texture(t_character_base, "resources/textures/character_base.png");
     resource_manager::load_texture(t_hair_styles, "resources/textures/hair_styles.png");
+}
+
+entity game::create_entity()
+{
+    const entity e = m_entity_manager.create_new_entity();
+    m_component_manager.register_entity(e);
+    m_entity_manager.add_entity(e);
+    return e;
+}
+
+void game::remove_entity(const entity e)
+{
+    m_entity_manager.kill_entity(e);
+    m_component_manager.remove_entity(e);
 }

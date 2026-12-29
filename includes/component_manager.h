@@ -14,6 +14,7 @@ public:
     component_manager();
 
     void register_entity(entity e);
+    void remove_entity(entity e);
     bool is_entity_registered(entity e);
 
     void add_speed(entity e, speed&& c);
