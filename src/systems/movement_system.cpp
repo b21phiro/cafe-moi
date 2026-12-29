@@ -1,9 +1,8 @@
 #include "systems/movement_system.h"
-
 #include <iostream>
-
 #include "components/speed.h"
 #include "components/sprite.h"
+#include <SFML/System/Time.hpp>
 
 movement_system::movement_system()
 {
@@ -15,7 +14,8 @@ void movement_system::process(
     const std::vector<std::unique_ptr<speed>>& speeds,
     std::vector<std::unique_ptr<tag>>& tags,
     const std::vector<std::unique_ptr<sprite>>& sprites,
-    const std::vector<std::unique_ptr<position>>& positions)
+    const std::vector<std::unique_ptr<position>>& positions,
+    const sf::Time& dt)
 {
     for (const auto& entity : entities)
     {
@@ -25,8 +25,8 @@ void movement_system::process(
         if (position == nullptr || speed == nullptr) continue;
 
         position->move_world_position(sf::Vector2f(
-            static_cast<float>(speed->current_value.x),
-            static_cast<float>(speed->current_value.y)
+            static_cast<float>(speed->current_value.x) * dt.asSeconds() * 100.f,
+            static_cast<float>(speed->current_value.y) * dt.asSeconds() * 100.f
         ));
 
         auto& sprite = sprites[entity];

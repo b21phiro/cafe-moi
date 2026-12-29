@@ -5,6 +5,8 @@
 #include "entity_manager.h"
 #include "components/position.h"
 
+namespace sf { class Time; }
+
 struct sprite;
 struct tag;
 struct speed;
@@ -20,7 +22,8 @@ public:
         const std::vector<std::unique_ptr<speed>>& speeds,
         std::vector<std::unique_ptr<tag>>& tags,
         const std::vector<std::unique_ptr<sprite>>& sprites,
-        const std::vector<std::unique_ptr<position>>& positions
+        const std::vector<std::unique_ptr<position>>& positions,
+        const sf::Time& dt
     );
 
 };

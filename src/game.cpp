@@ -48,6 +48,9 @@ void game::initialize_game(cafemoi& cafemoi)
 
 void game::update(pointer& p, keyboard& k)
 {
+
+    sf::Time dt = m_clock.restart();
+
     if (k.was_key_released(sf::Keyboard::Key::Escape))
     {
         exit();
@@ -63,7 +66,7 @@ void game::update(pointer& p, keyboard& k)
 
     handle_player_input(k);
 
-    m_movement_system.process(entities, speeds, tags, sprites, positions);
+    m_movement_system.process(entities, speeds, tags, sprites, positions, dt);
 
     // Managers
     m_entity_manager.update();

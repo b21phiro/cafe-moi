@@ -42,6 +42,8 @@ private:
     render_system m_render_system;
     movement_system m_movement_system;
 
+    sf::Clock m_clock;
+
     void load_game_textures();
 
     void handle_player_input(keyboard& k);
