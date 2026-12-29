@@ -1,6 +1,7 @@
 #ifndef CAFEMOI_GAME_H
 #define CAFEMOI_GAME_H
 
+#include "camera.h"
 #include "component_manager.h"
 #include "entity_manager.h"
 #include "systems/render_system.h"
@@ -31,6 +32,8 @@ public:
 private:
 
     cafemoi* m_cafemoi;
+
+    camera m_camera;
 
     entity_manager m_entity_manager;
     component_manager m_component_manager;

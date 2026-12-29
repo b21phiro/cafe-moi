@@ -11,9 +11,16 @@ game::game()
 
 game::~game()
 {
+
+    // restore window/view.
+    const auto& window = m_cafemoi->get_window();
+    const auto view = window->getDefaultView();
+    window->setView(view);
     m_cafemoi = nullptr;
+
     resource_manager::release_texture(t_character_base);
     resource_manager::release_texture(t_hair_styles);
+
 }
 
 void game::initialize_game(cafemoi& cafemoi)
@@ -23,6 +30,8 @@ void game::initialize_game(cafemoi& cafemoi)
     m_cafemoi = &cafemoi;
 
     load_game_textures();
+
+    m_camera.initialize();
 
     // Player
     const auto player = create_entity();
@@ -46,6 +55,7 @@ void game::update(const pointer& p, keyboard& k)
 
 void game::draw(sf::RenderWindow& window)
 {
+    window.setView(m_camera.get_view());
     m_render_system.process(window, m_component_manager.get_sprites());
 }
 

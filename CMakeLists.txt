@@ -32,6 +32,8 @@ add_executable(
         src/components/sprite.cpp
         includes/systems/render_system.h
         src/systems/render_system.cpp
+        includes/camera.h
+        src/camera.cpp
 )
 
 target_compile_features(${PROJECT_NAME}

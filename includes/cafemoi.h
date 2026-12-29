@@ -22,6 +22,8 @@ public:
     static unsigned int g_window_width;
     static unsigned int g_window_height;
 
+    std::unique_ptr<sf::RenderWindow>& get_window();
+
 private:
 
     bool m_is_running;

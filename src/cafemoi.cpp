@@ -239,3 +239,8 @@ void cafemoi::initialize_state(const game_states state_enum)
             break;
     }
 }
+
+std::unique_ptr<sf::RenderWindow>& cafemoi::get_window()
+{
+    return m_window_ptr;
+}
