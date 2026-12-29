@@ -30,10 +30,10 @@ add_executable(
         src/components/speed.cpp
         src/components/tag.cpp
         src/components/sprite.cpp
-        includes/systems/render_system.h
         src/systems/render_system.cpp
-        includes/camera.h
         src/camera.cpp
+        src/components/position.cpp
+        src/systems/movement_system.cpp
 )
 
 target_compile_features(${PROJECT_NAME}

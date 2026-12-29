@@ -19,6 +19,8 @@ public:
 
     void update();
 
+    std::vector<entity>& get_active_entities();
+
 private:
 
     int m_next_entity_id;

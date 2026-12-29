@@ -7,7 +7,7 @@ entity_manager::entity_manager()
 
 entity entity_manager::create_new_entity()
 {
-    return ++m_next_entity_id;
+    return m_next_entity_id++;
 }
 
 void entity_manager::add_entity(const entity id)
@@ -71,4 +71,9 @@ void entity_manager::update()
     }
     m_entities_to_remove_queue.clear();
 
+}
+
+std::vector<entity>& entity_manager::get_active_entities()
+{
+    return m_active_entities;
 }

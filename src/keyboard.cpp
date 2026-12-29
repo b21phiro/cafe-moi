@@ -1,8 +1,5 @@
 #include "keyboard.h"
 
-#include <iostream>
-#include <ostream>
-
 keyboard::keyboard()
     : m_keys_down_now({})
     , m_keys_down_before(m_keys_down_now)

@@ -4,6 +4,7 @@
 #include "camera.h"
 #include "component_manager.h"
 #include "entity_manager.h"
+#include "systems/movement_system.h"
 #include "systems/render_system.h"
 
 namespace sf { class RenderWindow; }
@@ -20,7 +21,7 @@ public:
     ~game();
 
     void initialize_game(cafemoi& cafemoi);
-    void update(const pointer& p, keyboard& k);
+    void update(pointer& p, keyboard& k);
     void draw(sf::RenderWindow& window);
 
     void play();
@@ -39,8 +40,11 @@ private:
     component_manager m_component_manager;
 
     render_system m_render_system;
+    movement_system m_movement_system;
 
     void load_game_textures();
+
+    void handle_player_input(keyboard& k);
 
 };
 

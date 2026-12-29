@@ -1,0 +1,38 @@
+#include "systems/movement_system.h"
+
+#include <iostream>
+
+#include "components/speed.h"
+#include "components/sprite.h"
+
+movement_system::movement_system()
+{
+
+}
+
+void movement_system::process(
+    const std::vector<entity>& entities,
+    const std::vector<std::unique_ptr<speed>>& speeds,
+    std::vector<std::unique_ptr<tag>>& tags,
+    const std::vector<std::unique_ptr<sprite>>& sprites,
+    const std::vector<std::unique_ptr<position>>& positions)
+{
+    for (const auto& entity : entities)
+    {
+        auto& speed = speeds[entity];
+        auto& position = positions[entity];
+
+        if (position == nullptr || speed == nullptr) continue;
+
+        position->move_world_position(sf::Vector2f(
+            static_cast<float>(speed->current_value.x),
+            static_cast<float>(speed->current_value.y)
+        ));
+
+        auto& sprite = sprites[entity];
+        if (sprite == nullptr) continue;
+        sprite->s.setPosition(position->world_position);
+
+
+    }
+}

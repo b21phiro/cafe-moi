@@ -5,7 +5,7 @@
 render_system::render_system()
 {}
 
-void render_system::process(sf::RenderWindow &window, std::vector<std::unique_ptr<sprite>>& sprites)
+void render_system::process(sf::RenderWindow& window, std::vector<std::unique_ptr<sprite>>& sprites)
 {
     for (const auto& sprite : sprites)
     {
