@@ -27,12 +27,11 @@ add_executable(
         src/keyboard.cpp
         src/entity_manager.cpp
         src/component_manager.cpp
-        includes/components/speed.h
         src/components/speed.cpp
-        includes/components/component.h
-        src/components/component.cpp
-        includes/components/tag.h
         src/components/tag.cpp
+        src/components/sprite.cpp
+        includes/systems/render_system.h
+        src/systems/render_system.cpp
 )
 
 target_compile_features(${PROJECT_NAME}

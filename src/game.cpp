@@ -4,6 +4,7 @@
 
 #include "cafemoi.h"
 #include "keyboard.h"
+#include "resource_manager.h"
 
 game::game()
     : m_cafemoi(nullptr)
@@ -13,6 +14,8 @@ game::game()
 game::~game()
 {
     m_cafemoi = nullptr;
+    resource_manager::release_texture(t_character_base);
+    resource_manager::release_texture(t_hair_styles);
 }
 
 void game::initialize_game(cafemoi& cafemoi)
@@ -21,10 +24,17 @@ void game::initialize_game(cafemoi& cafemoi)
 
     m_cafemoi = &cafemoi;
 
+    load_game_textures();
+
     // Player
     const auto player = m_entity_manager.create_new_entity();
+    m_component_manager.register_entity(player);
     m_component_manager.add_speed(player, speed());
     m_component_manager.add_tag(player, tag(e_player));
+    m_component_manager.add_sprite(player, sprite(
+        sf::Sprite(
+            *resource_manager::get_texture(t_character_base),
+            sf::IntRect({ 0, 0 }, { 16, 16 }) )));
     m_entity_manager.add_entity(player);
 
 }
@@ -40,7 +50,7 @@ void game::update(const pointer& p, keyboard& k)
 
 void game::draw(sf::RenderWindow& window)
 {
-
+    m_render_system.process(window, m_component_manager.get_sprites());
 }
 
 void game::play()
@@ -53,4 +63,12 @@ void game::exit()
 {
     if (m_cafemoi)
         m_cafemoi->exit();
+}
+
+void game::load_game_textures()
+{
+    std::cout << "[ game::load_game_textures() ] loading game textures\n";
+
+    resource_manager::load_texture(t_character_base, "resources/textures/character_base.png");
+    resource_manager::load_texture(t_hair_styles, "resources/textures/hair_styles.png");
 }

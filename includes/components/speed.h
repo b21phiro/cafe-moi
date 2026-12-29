@@ -2,9 +2,8 @@
 #define CAFEMOI_SPEED_H
 
 #include <SFML/System/Vector2.hpp>
-#include "component.h"
 
-struct speed : component
+struct speed
 {
 
     sf::Vector2i current_value;

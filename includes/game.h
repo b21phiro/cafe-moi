@@ -3,6 +3,7 @@
 
 #include "component_manager.h"
 #include "entity_manager.h"
+#include "systems/render_system.h"
 
 namespace sf { class RenderWindow; }
 
@@ -30,6 +31,10 @@ private:
 
     entity_manager m_entity_manager;
     component_manager m_component_manager;
+
+    render_system m_render_system;
+
+    void load_game_textures();
 
 };
 
