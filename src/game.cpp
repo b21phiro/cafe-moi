@@ -33,17 +33,7 @@ void game::initialize_game(cafemoi& cafemoi)
 
     m_camera.initialize();
 
-    // Player
-    const auto player = create_entity();
-    m_component_manager.add_speed(player, speed());
-    m_component_manager.add_position(player, position());
-    m_component_manager.add_tag(player, tag(e_player));
-    m_component_manager.add_position(player, position());
-    m_component_manager.add_sprite(player, sprite(
-        sf::Sprite(
-            *resource_manager::get_texture(t_character_base),
-            sf::IntRect({ 0, 0 }, { 16, 16 }) )));
-    m_entity_manager.add_entity(player);
+    initialize_player();
 }
 
 void game::update(pointer& p, keyboard& k)
@@ -59,6 +49,7 @@ void game::update(pointer& p, keyboard& k)
     // Systems
     const auto& entities = m_entity_manager.get_active_entities();
 
+    auto& animated_sprites = m_component_manager.get_animated_sprites();
     auto& sprites = m_component_manager.get_sprites();
     auto& positions = m_component_manager.get_positions();
     auto& tags = m_component_manager.get_tags();
@@ -66,7 +57,7 @@ void game::update(pointer& p, keyboard& k)
 
     handle_player_input(k);
 
-    m_movement_system.process(entities, speeds, tags, sprites, positions, dt);
+    m_movement_system.process(entities, speeds, tags, sprites, animated_sprites, positions, dt);
 
     // Managers
     m_entity_manager.update();
@@ -74,8 +65,11 @@ void game::update(pointer& p, keyboard& k)
 
 void game::draw(sf::RenderWindow& window)
 {
+    auto& sprites = m_component_manager.get_sprites();
+    auto& animated_sprites = m_component_manager.get_animated_sprites();
+
     window.setView(m_camera.get_view());
-    m_render_system.process(window, m_component_manager.get_sprites());
+    m_render_system.process(window, sprites, animated_sprites);
 }
 
 void game::play()
@@ -112,11 +106,74 @@ void game::remove_entity(const entity e)
     m_component_manager.remove_entity(e);
 }
 
+void game::initialize_player()
+{
+    const auto player = create_entity();
+    m_component_manager.add_speed(player, speed());
+    m_component_manager.add_position(player, position());
+    m_component_manager.add_tag(player, tag(e_player));
+
+    m_component_manager.add_animated_sprite(player, animated_sprite(
+        sf::Sprite(
+            *resource_manager::get_texture(t_character_base),
+            sf::IntRect({ 0, 0 }, { 16, 16 }) )));
+
+    auto& player_sprite = m_component_manager.get_animated_sprite(player);
+
+    player_sprite->add_animation(e_base_character_idle_up, {
+       {{48,0},{16,16}},
+    });
+
+    player_sprite->add_animation(e_base_character_walk_up, {
+       {{48,0},{16,16}},
+       {{64,0},{16,16}},
+       {{48,0},{16,16}},
+       {{80,0},{16,16}}
+   });
+
+    player_sprite->add_animation(e_base_character_walk_right, {
+        {{96,0},{16,16}},
+        {{112,0},{16,16}},
+        {{96,0},{16,16}},
+        {{128,0},{16,16}}
+    });
+
+    player_sprite->add_animation(e_base_character_idle_right, {
+       {{96,0},{16,16}},
+    });
+
+    player_sprite->add_animation(e_base_character_walk_down, {
+        {{0,0},{16,16}},
+        {{16,0},{16,16}},
+        {{0,0},{16,16}},
+        {{32,0},{16,16}}
+    });
+
+    player_sprite->add_animation(e_base_character_idle_down, {
+        {{0,0},{16,16}},
+    });
+
+    player_sprite->add_animation(e_base_character_walk_left, {
+        {{96,0},{16,16}},
+        {{112,0},{16,16}},
+        {{96,0},{16,16}},
+        {{128,0},{16,16}}
+    }, true);
+
+    player_sprite->add_animation(e_base_character_idle_left, {
+        {{96,0},{16,16}},
+    }, true);
+
+    m_entity_manager.add_entity(player);
+
+}
+
 void game::handle_player_input(keyboard& k)
 {
-    if (!m_component_manager.has_speed(e_player)) return;
+    if (!m_component_manager.has_speed(e_player) || !m_component_manager.has_animated_sprite(e_player)) return;
 
     const auto& player_speed = m_component_manager.get_speed(e_player);
+    const auto& player_sprite = m_component_manager.get_animated_sprite(e_player);
     player_speed->stop();
 
     if (k.is_key_down(sf::Keyboard::Key::D) || k.is_key_down(sf::Keyboard::Key::Right))
@@ -134,6 +191,46 @@ void game::handle_player_input(keyboard& k)
     if (k.is_key_down(sf::Keyboard::Key::S) || k.is_key_down(sf::Keyboard::Key::Down))
     {
         player_speed->set_y(1);
+    }
+
+    if (player_speed->current_value.x == 0 && player_speed->current_value.y == 0)
+    {
+        const auto& previous_speed = player_speed->previous_value;
+        if (previous_speed.x > 0)
+        {
+            player_sprite->play(e_base_character_idle_right);
+        }
+        if (previous_speed.x < 0)
+        {
+            player_sprite->play(e_base_character_idle_left);
+        }
+        if (previous_speed.y > 0)
+        {
+            player_sprite->play(e_base_character_idle_down);
+        }
+        if (previous_speed.y < 0)
+        {
+            player_sprite->play(e_base_character_idle_up);
+        }
+    } else
+    {
+        const auto& current_speed = player_speed->current_value;
+        if (current_speed.x > 0)
+        {
+            player_sprite->play(e_base_character_walk_right);
+        }
+        else if (current_speed.x < 0)
+        {
+            player_sprite->play(e_base_character_walk_left);
+        }
+        else if (current_speed.y > 0)
+        {
+            player_sprite->play(e_base_character_walk_down);
+        }
+        else if (current_speed.y < 0)
+        {
+            player_sprite->play(e_base_character_walk_up);
+        }
     }
 
 }

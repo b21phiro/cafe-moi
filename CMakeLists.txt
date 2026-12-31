@@ -34,6 +34,12 @@ add_executable(
         src/camera.cpp
         src/components/position.cpp
         src/systems/movement_system.cpp
+        src/components/animated_sprite.cpp
+        includes/animation.h
+        src/animation.cpp
+        includes/animation_enum.h
+        includes/systems/animation_system.h
+        src/systems/animation_system.cpp
 )
 
 target_compile_features(${PROJECT_NAME}

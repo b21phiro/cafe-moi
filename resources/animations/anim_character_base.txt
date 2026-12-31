@@ -1,0 +1,2 @@
+# Animations for character base.
+walk_south=[{  }]

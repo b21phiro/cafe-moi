@@ -46,6 +46,7 @@ private:
 
     void load_game_textures();
 
+    void initialize_player();
     void handle_player_input(keyboard& k);
 
 };
